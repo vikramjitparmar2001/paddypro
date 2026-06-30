@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Paddy Pro">
+<meta name="theme-color" content="#1a5c2a">
+<meta name="description" content="Complete paddy field management for Punjab farmers - Kharif 2026">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>Paddy Pro — Punjab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;}
+:root{--g:#1a5c2a;--gl:#2d8a3e;--gll:#e8f5e9;--warn:#ff9500;--danger:#ff3b30;--blue:#007aff;--card:#fff;--bg:#f2f2f7;--text:#000;--muted:#8e8e93;--border:#e5e5ea;--safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);}
+html,body{height:100%;overflow:hidden;background:#000;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;}
+.app{width:100%;max-width:430px;height:100%;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden;}
+.sbar{background:var(--g);display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 10px;padding-top:calc(var(--safe-top) + 10px);}
+.sbar-t{color:#fff;font-size:15px;font-weight:600;}
+.sbar-i{display:flex;gap:5px;align-items:center;}
+.nav{background:var(--g);padding:6px 14px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.nav-bk{background:rgba(255,255,255,.18);border:none;color:#fff;width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:20px;}
+.nav-c{flex:1;text-align:center;}
+.nav-tt{color:#fff;font-size:18px;font-weight:700;letter-spacing:-.4px;}
+.nav-sb{color:#9fe1cb;font-size:12px;margin-top:1px;}
+.nav-ac{background:rgba(255,255,255,.18);border:none;color:#fff;width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:24px;font-weight:300;}
+.screens{flex:1;overflow:hidden;position:relative;}
+.scr{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;padding:14px 14px 20px;}
+.scr.on{display:block;}
+.tabbar{background:rgba(242,242,247,.97);border-top:.5px solid #c6c6c8;display:flex;padding:8px 0;padding-bottom:calc(var(--safe-bot) + 8px);flex-shrink:0;}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;cursor:pointer;padding:4px 0;position:relative;}
+.tab-ic{font-size:22px;line-height:1;}
+.tab-lb{font-size:10px;font-weight:500;color:var(--muted);}
+.tab.on .tab-lb{color:var(--g);}
+.tab-dot{position:absolute;top:0;right:calc(50% - 18px);width:8px;height:8px;border-radius:4px;background:var(--danger);}
+/* CARDS */
+.card{background:var(--card);border-radius:12px;margin-bottom:12px;overflow:hidden;}
+.chd{padding:11px 16px 8px;border-bottom:.5px solid #f0f0f5;}
+.chd-t{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;}
+.row{display:flex;align-items:center;padding:13px 16px;border-bottom:.5px solid #f0f0f5;gap:10px;}
+.row:last-child,.row.last{border:none;}
+.rl{font-size:16px;color:var(--text);flex:1;}
+.rv{font-size:15px;color:var(--muted);}
+.ri{flex:1;border:none;outline:none;font-size:16px;color:var(--text);background:transparent;text-align:right;font-family:inherit;min-width:0;}
+.ri::placeholder{color:#c7c7cc;}
+.rd{flex:1;border:none;outline:none;font-size:15px;color:var(--g);background:transparent;font-family:inherit;text-align:right;}
+.rs{border:none;outline:none;font-size:15px;color:var(--g);background:transparent;font-family:inherit;text-align:right;}
+/* CHIPS */
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;}
+.chip{padding:11px 8px;border-radius:10px;border:1.5px solid var(--border);background:#f9f9f9;font-size:13px;color:#3a3a3c;cursor:pointer;text-align:center;font-weight:500;line-height:1.3;transition:all .15s;}
+.chip.on{border-color:var(--g);background:var(--gll);color:var(--g);}
+.chip-s{font-size:10px;color:var(--muted);display:block;margin-top:2px;}
+.chip.on .chip-s{color:#2d8a3e;}
+/* BUTTONS */
+.bbtn{width:100%;padding:15px;background:var(--g);border:none;border-radius:12px;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:6px;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;}
+.bbtn:active{background:var(--gl);transform:scale(.98);}
+.obtn{width:100%;padding:13px;background:transparent;border:1.5px solid var(--g);border-radius:12px;color:var(--g);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;}
+.dbtn{width:100%;padding:13px;background:transparent;border:1.5px solid var(--danger);border-radius:12px;color:var(--danger);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;}
+.err{font-size:13px;color:var(--danger);padding:6px 2px;display:none;}
+/* STATS */
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.stat-box{background:var(--card);border-radius:12px;padding:14px 16px;}
+.stat-n{font-size:30px;font-weight:700;letter-spacing:-1px;}
+.stat-l{font-size:12px;color:var(--muted);margin-top:3px;}
+/* SEARCH FILTER */
+.srch{position:relative;margin-bottom:10px;}
+.srch input{width:100%;padding:10px 16px 10px 38px;border-radius:10px;border:none;background:rgba(142,142,147,.12);font-size:15px;font-family:inherit;outline:none;}
+.srch-i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;}
+.frow{display:flex;gap:7px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;}
+.frow::-webkit-scrollbar{display:none;}
+.fc{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.fc.on{background:var(--g);color:#fff;border-color:var(--g);}
+/* FIELD CARD */
+.fcard{background:var(--card);border-radius:14px;margin-bottom:12px;overflow:hidden;cursor:pointer;}
+.fcard:active{transform:scale(.99);}
+.vtag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--gll);color:var(--g);}
+.pb{height:5px;background:#e5e5ea;border-radius:3px;overflow:hidden;}
+.pf{height:100%;background:var(--g);border-radius:3px;}
+/* TIMELINE */
+.tl-dot{width:13px;height:13px;border-radius:7px;flex-shrink:0;margin-top:2px;}
+.tl-line{flex:1;width:2px;background:#e5e5ea;margin:3px 0;}
+.tl-bdg{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:4px;}
+/* ALERT */
+.ac{border-radius:12px;padding:13px 16px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;}
+.ac-ic{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;}
+/* WEATHER */
+.wcard{background:var(--g);border-radius:12px;padding:16px;margin-bottom:12px;}
+/* GPS */
+.gps-btn{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;border:none;background:none;width:100%;border-bottom:.5px solid #f0f0f5;text-align:left;}
+.gps-ic{width:38px;height:38px;border-radius:9px;background:var(--g);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;}
+.gpill{font-size:12px;padding:5px 14px;border-radius:20px;text-align:center;margin:6px 16px 10px;display:none;}
+.gpill.ok{display:block;background:var(--gll);color:#1a5c2a;}
+.gpill.err{display:block;background:#fce4ec;color:#b71c1c;}
+/* TOGGLE */
+.tog{width:50px;height:29px;border-radius:15px;border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;}
+.tog.on{background:var(--g);}
+.tog.off{background:#e5e5ea;}
+.tog-k{position:absolute;top:3px;width:23px;height:23px;border-radius:12px;background:#fff;transition:left .2s;pointer-events:none;}
+.tog.on .tog-k{left:24px;}
+.tog.off .tog-k{left:3px;}
+/* LEAF */
+.lbox{width:100%;height:200px;background:#f2f2f7;border-radius:12px;border:2px dashed #c7c7cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;cursor:pointer;}
+/* DOSE */
+.dr{display:flex;align-items:flex-start;padding:11px 14px;border-bottom:.5px solid #f0f0f5;gap:10px;}
+.dr:last-child{border:none;}
+.dr-ic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;}
+/* TOAST */
+.toast{position:fixed;top:100px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:500;white-space:nowrap;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;}
+.toast.show{opacity:1;}
+.slbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:16px 0 8px 2px;}
+/* INSTALL BANNER */
+.install-banner{background:linear-gradient(135deg,#1a5c2a,#2d8a3e);border-radius:12px;padding:14px 16px;margin-bottom:14px;display:flex;gap:12px;align-items:center;}
+.ib-text{flex:1;}
+.ib-title{color:#fff;font-size:14px;font-weight:700;}
+.ib-sub{color:#9fe1cb;font-size:12px;margin-top:2px;line-height:1.4;}
+.ib-btn{background:#fff;color:var(--g);border:none;border-radius:20px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.empty{text-align:center;padding:50px 20px;}
+.empty-ic{font-size:56px;margin-bottom:14px;}
+.empty-tt{font-size:20px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.empty-sb{font-size:15px;color:var(--muted);line-height:1.5;}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<div class="toast" id="toast"></div>
+
+<div class="sbar">
+  <span class="sbar-t" id="clk">9:41</span>
+  <div class="sbar-i">
+    <svg width="16" height="11" fill="white" viewBox="0 0 16 11"><path d="M8 2.2C10.3 2.2 12.4 3.1 13.9 4.6L15.2 3.2C13.4 1.2 10.8 0 8 0S2.6 1.2.8 3.2L2.1 4.6C3.6 3.1 5.7 2.2 8 2.2z"/><path d="M8 5.2c1.4 0 2.7.6 3.6 1.5L13 5.3C11.7 4 9.9 3.2 8 3.2S4.3 4 3 5.3L4.4 6.7C5.3 5.8 6.6 5.2 8 5.2z"/><circle cx="8" cy="9" r="2"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y="1.5" width="21" height="9" rx="2.5" stroke="white"/><rect x="2" y="3" width="15" height="6" rx="1" fill="white"/><path d="M23 4.5v3a1.5 1.5 0 000-3z" fill="white"/></svg>
+  </div>
+</div>
+
+<div class="nav" id="nav">
+  <button class="nav-bk" id="nav-back" onclick="goBack()" style="visibility:hidden">&#8592;</button>
+  <div class="nav-c"><div class="nav-tt" id="nav-t">Paddy Pro</div><div class="nav-sb" id="nav-s">Punjab Kharif 2026</div></div>
+  <button class="nav-ac" id="nav-ac" onclick="goTab('add')">+</button>
+</div>
+
+<div class="screens">
+
+<!-- HOME -->
+<div class="scr on" id="s-home">
+  <div id="h-banner"></div>
+  <div id="h-alerts"></div>
+  <div class="stat-row" id="h-stats">
+    <div class="stat-box"><div class="stat-n" style="color:var(--g)">0</div><div class="stat-l">Total fields</div></div>
+    <div class="stat-box"><div class="stat-n" style="color:var(--g)">0</div><div class="stat-l">Actions due</div></div>
+  </div>
+  <div class="srch"><span class="srch-i">🔍</span><input id="q" placeholder="Search fields..." oninput="renderHome()"></div>
+  <div class="frow">
+    <div class="fc on" onclick="sf('all',this)">All</div>
+    <div class="fc" onclick="sf('urgent',this)">🚨 Urgent</div>
+    <div class="fc" onclick="sf('PR 126',this)">PR 126</div>
+    <div class="fc" onclick="sf('Supreme 110',this)">Supreme 110</div>
+    <div class="fc" onclick="sf('Punjab No.1',this)">Punjab No.1</div>
+    <div class="fc" onclick="sf('Sava 7301',this)">Sava 7301</div>
+  </div>
+  <div id="h-fields"></div>
+</div>
+
+<!-- ALERTS -->
+<div class="scr" id="s-alerts">
+  <div class="slbl">Weather — Ludhiana</div>
+  <div class="wcard">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div><div style="font-size:44px;font-weight:300;color:#fff;letter-spacing:-2px">38°C</div><div style="font-size:14px;color:#9fe1cb;margin-top:2px">Hot and sunny</div><div style="font-size:12px;color:#9fe1cb;margin-top:2px">📍 Ludhiana, Punjab</div></div>
+      <div style="font-size:44px;opacity:.7">☀️</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;padding-top:12px;border-top:.5px solid rgba(255,255,255,.2)">
+      <div style="text-align:center"><div style="font-size:16px;font-weight:600;color:#fff">62%</div><div style="font-size:11px;color:#9fe1cb;margin-top:2px">Humidity</div></div>
+      <div style="text-align:center"><div style="font-size:16px;font-weight:600;color:#fff">18 km/h</div><div style="font-size:11px;color:#9fe1cb;margin-top:2px">Wind</div></div>
+      <div style="text-align:center"><div style="font-size:16px;font-weight:600;color:#fff">Low</div><div style="font-size:11px;color:#9fe1cb;margin-top:2px">Rain</div></div>
+    </div>
+    <div style="font-size:12px;color:#9fe1cb;margin-top:12px;padding-top:10px;border-top:.5px solid rgba(255,255,255,.2);line-height:1.5">💡 Spray foliar in evening only. Never spray above 35°C — leaf burn risk.</div>
+  </div>
+  <div class="slbl">Field alerts</div>
+  <div id="a-list"></div>
+  <div class="slbl">Crop advisory</div>
+  <div class="ac" style="background:#f0f7ff;border:1px solid #b8d8ff"><div class="ac-ic" style="background:#007aff">🌿</div><div><div style="font-size:14px;font-weight:700">Watch for brown plant hopper</div><div style="font-size:12px;color:#8e8e93;margin-top:3px;line-height:1.4">BPH risk high Jul–Aug. Check every 3–4 days. Spray Imidacloprid 17.8% SL @ 80ml/acre if more than 10 hoppers per hill.</div></div></div>
+  <div class="ac" style="background:#fff9f0;border:1px solid #ffd6a5"><div class="ac-ic" style="background:#ff9500">💧</div><div><div style="font-size:14px;font-weight:700">Maintain water level</div><div style="font-size:12px;color:#8e8e93;margin-top:3px;line-height:1.4">Keep 5 cm standing water during tillering. Do not let field dry between 15–40 DAS.</div></div></div>
+  <div class="ac" style="background:#fff9f0;border:1px solid #ffd6a5"><div class="ac-ic" style="background:#ff9500">🍄</div><div><div style="font-size:14px;font-weight:700">Neck blast — monitor</div><div style="font-size:12px;color:#8e8e93;margin-top:3px;line-height:1.4">Apply Tricyclazole 75% WP @ 120g/acre at booting if blast symptoms appear on leaves.</div></div></div>
+  <div class="ac" style="background:var(--gll);border:1px solid #a5d6b0"><div class="ac-ic" style="background:var(--g)">✓</div><div><div style="font-size:14px;font-weight:700">Sheath blight — low risk</div><div style="font-size:12px;color:#8e8e93;margin-top:3px;line-height:1.4">Current conditions less favourable. Keep water level in check. Use Hexaconazole if observed.</div></div></div>
+</div>
+
+<!-- ADD -->
+<div class="scr" id="s-add">
+  <div class="card">
+    <div class="chd"><div class="chd-t">Field info</div></div>
+    <div class="row"><span class="rl">Name</span><input class="ri" id="a-n" placeholder="North field" maxlength="25"></div>
+    <div class="row"><span class="rl">Transplant date</span><input class="rd" id="a-d" type="date"></div>
+    <div class="row"><span class="rl">Acres</span><input class="ri" id="a-ac" type="number" placeholder="3.5" min="0.1" step="0.1"></div>
+    <div class="row last"><span class="rl">Soil type</span><select class="rs" id="a-s"><option>Loamy</option><option>Sandy</option><option>Clay</option><option>Silty</option></select></div>
+  </div>
+  <div class="card">
+    <div class="chd"><div class="chd-t">Variety</div></div>
+    <div class="chips">
+      <div class="chip" data-v="PR 126" onclick="pv(this)">PR 126<span class="chip-s">93 days · Short</span></div>
+      <div class="chip" data-v="Supreme 110" onclick="pv(this)">Supreme 110<span class="chip-s">110 days · Medium</span></div>
+      <div class="chip" data-v="Punjab No.1" onclick="pv(this)">Punjab No.1<span class="chip-s">115 days · Medium</span></div>
+      <div class="chip" data-v="Sava 7301" onclick="pv(this)">Sava 7301<span class="chip-s">120 days · Hybrid</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="chd"><div class="chd-t">GPS Location</div></div>
+    <button class="gps-btn" onclick="doGPS()">
+      <div class="gps-ic">📍</div>
+      <div style="flex:1;text-align:left"><div style="font-size:16px;color:var(--g);font-weight:500">Use current GPS</div><div style="font-size:12px;color:var(--muted)">Stand in field and tap</div></div>
+      <span style="font-size:20px;color:#c7c7cc">›</span>
+    </button>
+    <div class="gpill" id="gp"></div>
+    <div class="row"><span class="rl" style="font-size:15px">Latitude</span><input class="ri" id="a-la" type="number" placeholder="30.9010" step="0.000001"></div>
+    <div class="row last"><span class="rl" style="font-size:15px">Longitude</span><input class="ri" id="a-lo" type="number" placeholder="75.8573" step="0.000001"></div>
+  </div>
+  <div class="card">
+    <div class="chd"><div class="chd-t">1st split already done?</div></div>
+    <div class="row"><span class="rl" style="font-size:15px">Date applied</span><input class="rd" id="a-s1d" type="date"></div>
+    <div class="row last"><span class="rl" style="font-size:15px">Urea given (kg)</span><input class="ri" id="a-s1u" type="number" placeholder="45"></div>
+  </div>
+  <div class="err" id="aerr"></div>
+  <button class="bbtn" onclick="saveF()">✓ Save field</button>
+</div>
+
+<!-- DETAIL -->
+<div class="scr" id="s-detail"><div id="d-content"></div></div>
+
+<!-- LEAF SCAN -->
+<div class="scr" id="s-scan">
+  <div class="card">
+    <div class="chd"><div class="chd-t">Upload leaf photo</div></div>
+    <div style="padding:14px">
+      <div class="lbox" id="lbox" onclick="document.getElementById('lf').click()">
+        <img id="limg" src="" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:10px;display:none">
+        <div id="lph" style="display:flex;flex-direction:column;align-items:center;gap:8px">
+          <div style="font-size:48px">🌿</div>
+          <div style="font-size:15px;font-weight:600;color:var(--g)">Tap to take photo</div>
+          <div style="font-size:12px;color:var(--muted)">Or upload from gallery</div>
+        </div>
+      </div>
+      <input type="file" id="lf" accept="image/*" capture="environment" style="display:none" onchange="prevLeaf(this)">
+    </div>
+  </div>
+  <div class="card">
+    <div class="chd"><div class="chd-t">Crop details</div></div>
+    <div class="row"><span class="rl">Variety</span><select class="rs" id="sv"><option>PR 126</option><option>Supreme 110</option><option>Punjab No.1</option><option>Sava 7301</option></select></div>
+    <div class="row"><span class="rl">Crop age (DAS)</span><input class="ri" id="sdas" type="number" placeholder="21" min="1" max="130"></div>
+    <div class="row last"><span class="rl">Symptom seen</span><select class="rs" id="ssym">
+      <option value="yellowing">Yellowing</option><option value="brown spots">Brown spots</option><option value="wilting">Wilting</option><option value="holes">Holes in leaves</option><option value="white pale">White/pale</option><option value="lesions">Lesions</option><option value="curling">Curling</option><option value="unknown">Not sure</option>
+    </select></div>
+  </div>
+  <div class="err" id="serr"></div>
+  <button class="bbtn" id="scan-btn" onclick="doScan()">🔬 Analyze leaf with AI</button>
+  <div id="scan-load" style="display:none;margin-top:14px">
+    <div class="card" style="padding:24px 16px;text-align:center">
+      <div style="font-size:40px;margin-bottom:12px">🧐</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:6px">Analyzing your leaf...</div>
+      <div style="font-size:13px;color:var(--muted)">Claude AI checking for diseases and deficiencies</div>
+      <div style="height:4px;background:#e5e5ea;border-radius:2px;overflow:hidden;margin-top:12px"><div id="sbar" style="height:100%;background:var(--g);border-radius:2px;width:0;transition:width .4s"></div></div>
+    </div>
+  </div>
+  <div id="scan-res" style="margin-top:4px"></div>
+  <div id="scan-hist" style="margin-top:4px"></div>
+</div>
+
+<!-- MAP -->
+<div class="scr" id="s-map"><div id="m-content"></div></div>
+
+<!-- SETTINGS -->
+<div class="scr" id="s-settings">
+  <div class="slbl">Farm details</div>
+  <div class="card">
+    <div class="row"><span class="rl">Farmer name</span><input class="ri" id="s-fn" placeholder="Your name" oninput="saveSets()"></div>
+    <div class="row"><span class="rl">Village</span><input class="ri" id="s-vl" placeholder="Village name" oninput="saveSets()"></div>
+    <div class="row last"><span class="rl">District</span><input class="ri" id="s-dt" placeholder="Ludhiana" oninput="saveSets()"></div>
+  </div>
+  <div class="slbl">Fertilizer brands</div>
+  <div class="card">
+    <div class="row"><span class="rl">Zinc</span><span class="rv">Yaara Zinc Liquid</span></div>
+    <div class="row"><span class="rl">Iron</span><span class="rv">Laxmi FeSO₄</span></div>
+    <div class="row"><span class="rl">Biostimulant</span><span class="rv">Geolife Vigore</span></div>
+    <div class="row last"><span class="rl">Sulphur</span><span class="rv">Elemental S 90%</span></div>
+  </div>
+  <div class="slbl">Notifications</div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><span class="rl">Split reminders</span><button class="tog on" onclick="tog(this)"><div class="tog-k"></div></button></div>
+    <div class="row" style="justify-content:space-between"><span class="rl">Weather alerts</span><button class="tog on" onclick="tog(this)"><div class="tog-k"></div></button></div>
+    <div class="row last" style="justify-content:space-between"><span class="rl">Pest advisory</span><button class="tog off" onclick="tog(this)"><div class="tog-k"></div></button></div>
+  </div>
+  <div class="slbl">App info</div>
+  <div class="card">
+    <div class="row"><span class="rl">Version</span><span class="rv">2.0 Kharif 2026</span></div>
+    <div class="row"><span class="rl">Based on</span><span class="rv">PAU recommendations</span></div>
+    <div class="row last"><span class="rl">AI by</span><span class="rv">Claude (Anthropic)</span></div>
+  </div>
+  <button class="dbtn" onclick="clearAll()">🗑️ Clear all fields</button>
+</div>
+
+</div><!-- /screens -->
+
+<div class="tabbar">
+  <button class="tab on" id="tab-home" onclick="goTab('home')"><div class="tab-ic">⊞</div><div class="tab-lb">Fields</div></button>
+  <button class="tab" id="tab-alerts" onclick="goTab('alerts')"><div class="tab-ic">🔔</div><span id="atl-lb" class="tab-lb">Alerts</span></button>
+  <button class="tab" id="tab-add" onclick="goTab('add')"><div class="tab-ic">⊕</div><div class="tab-lb">Add</div></button>
+  <button class="tab" id="tab-scan" onclick="goTab('scan')"><div class="tab-ic">🔬</div><div class="tab-lb">Leaf AI</div></button>
+  <button class="tab" id="tab-map" onclick="goTab('map')"><div class="tab-ic">🗺</div><div class="tab-lb">Map</div></button>
+  <button class="tab" id="tab-settings" onclick="goTab('settings')"><div class="tab-ic">⚙️</div><div class="tab-lb">Settings</div></button>
+</div>
+</div>
+
+<script>
+// ── DATA ──
+var F=[],selV='',curTab='home',curFilter='all',leafB64=null,leafMime='image/jpeg',scanHist=[],progTmr=null,detailId=null;
+var TODAY=new Date();TODAY.setHours(0,0,0,0);
+var TABS=['home','alerts','add','scan','map','settings'];
+var NAVT={home:'Paddy Pro',alerts:'Alerts',add:'Add field',scan:'Leaf AI scan',map:'Field map',settings:'Settings'};
+var NAVS={home:'Punjab Kharif 2026',alerts:'Weather & field notifications',add:'Enter field details',scan:'Detect disease & deficiency',map:'All field locations',settings:'App preferences'};
+
+// ── UTILS ──
+function tick(){var n=new Date(),h=n.getHours()%12||12,m=('0'+n.getMinutes()).slice(-2),a=n.getHours()<12?'AM':'PM';document.getElementById('clk').textContent=h+':'+m+' '+a;}
+tick();setInterval(tick,15000);
+
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+function tog(b){b.classList.toggle('on');b.classList.toggle('off');}
+function esc(s){return(s||'').replace(/'/g,"\\'")}
+
+function save(){try{localStorage.setItem('ppf',JSON.stringify(F));}catch(e){}}
+function load(){
+  try{var d=localStorage.getItem('ppf');if(d)F=JSON.parse(d);}catch(e){F=[];}
+  try{var s=JSON.parse(localStorage.getItem('pps')||'{}');
+    if(s.n)document.getElementById('s-fn').value=s.n;
+    if(s.v)document.getElementById('s-vl').value=s.v;
+    if(s.d)document.getElementById('s-dt').value=s.d;
+  }catch(e){}
+}
+function saveSets(){try{localStorage.setItem('pps',JSON.stringify({n:document.getElementById('s-fn').value,v:document.getElementById('s-vl').value,d:document.getElementById('s-dt').value}));}catch(e){}}
+
+// ── SCHEDULE ──
+function ad(d,n){var r=new Date(d);r.setDate(r.getDate()+n);return r;}
+function fd(d){return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'});}
+function fdy(d){return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}
+function dd(d){var dc=new Date(d);dc.setHours(0,0,0,0);return Math.round((dc-TODAY)/864e5);}
+function evSt(d,done){if(done)return'done';var df=dd(d);if(df<0)return'done';if(df===0)return'due-today';if(df<=4)return'urgent';return'upcoming';}
+function evBdg(s){return{done:'✓ Done','due-today':'🔴 Today!',urgent:'⚠️ Soon',upcoming:'📅 Upcoming'}[s]||'Upcoming';}
+function evDL(d){var df=dd(d);if(df<0)return Math.abs(df)+' days ago';if(df===0)return'Today';return'In '+df+' days';}
+
+function getSch(f){
+  var t=new Date(f.date),is126=f.variety==='PR 126',s3d=is126?35:42;
+  var totalN=is126?87:f.variety==='Sava 7301'?120:109;
+  var u1=f.s1urea||45,u2=50,u3=Math.max(0,totalN-u1-u2);
+  var s1done=!!f.s1date,s1date=f.s1date?new Date(f.s1date):ad(t,7);
+  var evs=[
+    {key:'t',title:'Transplanting',inputs:'Crop establishment begins',date:new Date(t),done:dd(t)<0},
+    {key:'s1',title:'1st urea split',inputs:'Urea '+u1+'kg + Yaara Zinc 400ml/acre\nBroadcast in shallow standing water',date:s1date,done:s1done},
+    {key:'s2',title:'2nd urea split',inputs:'Urea '+u2+'kg + MOP 13kg + Sulphur 5kg + Borax 1kg\nDrain water → broadcast → re-irrigate after 2 days\nEvening foliar: Vigore + NPK 00:00:50',date:ad(t,21),done:false},
+    {key:'s3',title:'3rd urea split',inputs:(u3>0?'Urea '+u3+'kg/acre\n':'PR 126: total N reached — skip urea\n')+'KNO3 3kg in 200L — foliar evening',date:ad(t,s3d),done:false},
+    {key:'boot',title:'Booting spray',inputs:'KNO3 3kg in 200L + NPK 00:52:34 1kg + Vigore Gold\nEvening only — critical for grain weight',date:ad(t,is126?57:68),done:false},
+    {key:'irr',title:'Stop irrigation',inputs:'Stop all irrigation — drain field\nHarvest expected in 10 days',date:ad(t,is126?83:105),done:false},
+    {key:'harv',title:'Harvest ready',inputs:'Expected: '+fdy(ad(t,is126?93:115))+'\nArrange combine harvester',date:ad(t,is126?93:115),done:false}
+  ];
+  return evs.map(function(e){var s=evSt(new Date(e.date),e.done);return Object.assign({},e,{status:s,badge:evBdg(s),dl:evDL(new Date(e.date)),dateStr:fd(new Date(e.date))});});
+}
+
+function getProg(f){var s=getSch(f);return Math.round(s.filter(function(e){return e.status==='done';}).length/s.length*100);}
+function getAlerts(f){
+  var a=[];
+  getSch(f).forEach(function(e){
+    if(e.status==='due-today')a.push({type:'danger',msg:f.name+': '+e.title+' due TODAY',sub:e.inputs.split('\n')[0]});
+    else if(e.status==='urgent')a.push({type:'warn',msg:f.name+': '+e.title+' due soon',sub:e.dateStr+' — '+e.dl});
+  });
+  return a;
+}
+
+// ── NAV ──
+function goTab(t){
+  curTab=t;detailId=null;
+  TABS.forEach(function(n){
+    var tab=document.getElementById('tab-'+n);
+    var scr=document.getElementById('s-'+n);
+    if(tab)tab.classList.toggle('on',n===t);
+    if(scr)scr.classList.toggle('on',n===t);
+  });
+  document.getElementById('nav-t').textContent=NAVT[t]||t;
+  document.getElementById('nav-s').textContent=NAVS[t]||'';
+  document.getElementById('nav-back').style.visibility='hidden';
+  document.getElementById('nav-ac').style.display=t==='home'?'flex':'none';
+  if(t==='home')renderHome();
+  else if(t==='alerts')renderAlerts();
+  else if(t==='map')renderMap();
+}
+
+function goBack(){
+  if(detailId){detailId=null;goTab('home');}
+}
+
+function openDetail(id){
+  var f=F.find(function(x){return x.id===id;});
+  if(!f)return;
+  detailId=id;
+  TABS.forEach(function(n){
+    var tab=document.getElementById('tab-'+n);
+    var scr=document.getElementById('s-'+n);
+    if(tab)tab.classList.remove('on');
+    if(scr)scr.classList.remove('on');
+  });
+  document.getElementById('s-detail').classList.add('on');
+  document.getElementById('s-detail').scrollTop=0;
+  document.getElementById('nav-t').textContent=f.name;
+  document.getElementById('nav-s').textContent='Field schedule';
+  document.getElementById('nav-back').style.visibility='visible';
+  document.getElementById('nav-ac').style.display='none';
+  renderDetail(f);
+}
+
+// ── HOME ──
+function sf(f,el){curFilter=f;document.querySelectorAll('.fc').forEach(function(c){c.classList.remove('on');});el.classList.add('on');renderHome();}
+function renderHome(){
+  var allA=F.flatMap(function(f){return getAlerts(f);});
+  var urgent=allA.length;
+  // alerts
+  var ah='';allA.slice(0,2).forEach(function(a){ah+=alertCard(a.type,a.msg,a.sub);});
+  document.getElementById('h-alerts').innerHTML=ah;
+  // stats
+  document.getElementById('h-stats').innerHTML=
+    '<div class="stat-box"><div class="stat-n" style="color:var(--g)">'+F.length+'</div><div class="stat-l">Total fields</div></div>'+
+    '<div class="stat-box"><div class="stat-n" style="color:'+(urgent>0?'var(--warn)':'var(--g)')+'">'+urgent+'</div><div class="stat-l">Actions due</div></div>';
+  // alert badge
+  document.getElementById('atl-lb').innerHTML='Alerts'+(urgent>0?'<span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:var(--danger);margin-left:2px;vertical-align:middle"></span>':'');
+  // install banner
+  var banner='';
+  if(window.deferredPrompt){
+    banner='<div class="install-banner"><div class="ib-text"><div class="ib-title">📲 Install Paddy Pro</div><div class="ib-sub">Add to home screen for quick access like a real app</div></div><button class="ib-btn" onclick="installApp()">Install</button></div>';
+  } else if(navigator.userAgent.includes('Safari')&&!navigator.userAgent.includes('Chrome')&&!window.matchMedia('(display-mode: standalone)').matches){
+    banner='<div class="install-banner"><div class="ib-text"><div class="ib-title">📲 Add to Home Screen</div><div class="ib-sub">Tap Share → "Add to Home Screen" to install as app</div></div></div>';
+  }
+  document.getElementById('h-banner').innerHTML=banner;
+  // fields
+  var q=(document.getElementById('q').value||'').toLowerCase();
+  var list=F.filter(function(f){
+    if(q&&f.name.toLowerCase().indexOf(q)<0&&f.variety.toLowerCase().indexOf(q)<0)return false;
+    if(curFilter==='urgent')return getAlerts(f).length>0;
+    if(curFilter!=='all')return f.variety===curFilter;
+    return true;
+  });
+  var el=document.getElementById('h-fields');
+  if(!F.length){el.innerHTML='<div class="empty"><div class="empty-ic">🌾</div><div class="empty-tt">No fields yet</div><div class="empty-sb">Tap the + button to add your first paddy field and get your complete fertilizer schedule.</div></div>';return;}
+  if(!list.length){el.innerHTML='<div class="empty"><div class="empty-ic">🔍</div><div class="empty-tt">No results</div><div class="empty-sb">Try a different search or filter.</div></div>';return;}
+  var h='';
+  list.forEach(function(f){
+    var sch=getSch(f),next=sch.find(function(e){return e.status!=='done';}),prog=getProg(f);
+    var das=Math.round((TODAY-new Date(f.date))/864e5);
+    var nbg={done:'var(--gll)',urgent:'#fff3e0','due-today':'#e8f0fe',upcoming:'#f2f2f7'}[next?next.status:'upcoming'];
+    var nlc={done:'var(--g)',urgent:'#c84b00','due-today':'#0d47a1',upcoming:'var(--muted)'}[next?next.status:'upcoming'];
+    h+='<div class="fcard" onclick="openDetail('+f.id+')">';
+    h+='<div style="padding:14px 16px 10px;display:flex;justify-content:space-between;align-items:flex-start">';
+    h+='<div><div style="font-size:18px;font-weight:700;letter-spacing:-.3px">'+f.name+'</div>';
+    h+='<div style="font-size:12px;color:var(--muted);margin-top:3px">'+f.acres+' ac · '+f.soil+' · '+das+' DAS</div>';
+    if(f.lat&&f.lng)h+='<div style="font-size:11px;color:var(--g);margin-top:4px">📍 Located</div>';
+    h+='</div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><span class="vtag">'+f.variety+'</span>';
+    h+='<span style="font-size:12px;color:var(--g);font-weight:600">'+prog+'% done</span></div></div>';
+    h+='<div style="padding:0 16px 12px"><div style="font-size:11px;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between"><span>Season progress</span><span>'+prog+'%</span></div>';
+    h+='<div class="pb"><div class="pf" style="width:'+prog+'%"></div></div></div>';
+    if(next)h+='<div style="margin:0 14px 10px;padding:10px 12px;border-radius:10px;background:'+nbg+'"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;color:'+nlc+'">Next action</div><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:14px;font-weight:600">'+next.title+'</div><div style="font-size:12px;color:var(--muted)">'+next.dl+'</div></div></div>';
+    h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px 14px"><span style="font-size:13px;color:var(--g);font-weight:600">View full schedule</span><span style="font-size:20px;color:#c7c7cc">›</span></div></div>';
+  });
+  el.innerHTML=h;
+}
+
+function alertCard(type,msg,sub){
+  var cfg={danger:{bg:'#fff0f0',br:'#ffb3b3',ib:'#ff3b30',ic:'⚠️'},warn:{bg:'#fff9f0',br:'#ffd6a5',ib:'#ff9500',ic:'⏰'},info:{bg:'#f0f7ff',br:'#b8d8ff',ib:'#007aff',ic:'ℹ️'},success:{bg:'var(--gll)',br:'#a5d6b0',ib:'var(--g)',ic:'✓'}}[type]||{bg:'#f2f2f7',br:'#e5e5ea',ib:'#8e8e93',ic:'•'};
+  return '<div class="ac" style="background:'+cfg.bg+';border:1px solid '+cfg.br+'"><div class="ac-ic" style="background:'+cfg.ib+'">'+cfg.ic+'</div><div><div style="font-size:14px;font-weight:700">'+msg+'</div>'+(sub?'<div style="font-size:12px;color:#8e8e93;margin-top:3px;line-height:1.4">'+sub+'</div>':'')+'</div></div>';
+}
+
+// ── ADD FIELD ──
+function pv(el){document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});el.classList.add('on');selV=el.dataset.v;}
+
+function doGPS(){
+  var p=document.getElementById('gp');
+  if(!navigator.geolocation){p.className='gpill err';p.textContent='GPS not available';return;}
+  p.className='gpill ok';p.textContent='Getting location...';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    document.getElementById('a-la').value=pos.coords.latitude.toFixed(6);
+    document.getElementById('a-lo').value=pos.coords.longitude.toFixed(6);
+    p.textContent='✓ Got it: '+pos.coords.latitude.toFixed(4)+', '+pos.coords.longitude.toFixed(4);
+  },function(e){p.className='gpill err';p.textContent=e.code===1?'Location denied — enter manually':'Could not get GPS';},{enableHighAccuracy:true,timeout:10000});
+}
+
+function saveF(){
+  var n=document.getElementById('a-n').value.trim();
+  var d=document.getElementById('a-d').value;
+  var ac=document.getElementById('a-ac').value.trim();
+  var soil=document.getElementById('a-s').value;
+  var lat=parseFloat(document.getElementById('a-la').value)||null;
+  var lng=parseFloat(document.getElementById('a-lo').value)||null;
+  var s1d=document.getElementById('a-s1d').value||null;
+  var s1u=parseFloat(document.getElementById('a-s1u').value)||45;
+  var err=document.getElementById('aerr');
+  err.style.display='none';
+  if(!n){err.textContent='Enter a field name.';err.style.display='block';return;}
+  if(!d){err.textContent='Select transplant date.';err.style.display='block';return;}
+  if(!selV){err.textContent='Select variety.';err.style.display='block';return;}
+  if(!ac||isNaN(parseFloat(ac))){err.textContent='Enter acres.';err.style.display='block';return;}
+  F.push({id:Date.now(),name:n,date:d,variety:selV,acres:parseFloat(ac),soil:soil,lat:lat,lng:lng,s1date:s1d,s1urea:s1u});
+  save();
+  ['a-n','a-d','a-ac','a-la','a-lo','a-s1d','a-s1u'].forEach(function(i){document.getElementById(i).value='';});
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
+  selV='';document.getElementById('gp').className='gpill';
+  toast('Field saved! ✓');goTab('home');
+}
+
+// ── DETAIL ──
+function renderDetail(f){
+  var sch=getSch(f);
+  var das=Math.round((TODAY-new Date(f.date))/864e5);
+  var is126=f.variety==='PR 126';
+  var totalN=is126?87:f.variety==='Sava 7301'?120:109;
+  var u1=f.s1urea||45,u3=Math.max(0,totalN-u1-50),prog=getProg(f);
+  var dotC={done:'#34c759','due-today':'#007aff',urgent:'#ff9500',upcoming:'#d1d1d6'};
+  var bdgC={done:'background:#d1f2da;color:#1a5c2a','due-today':'background:#d6e9ff;color:#003c9e',urgent:'background:#ffecd9;color:#c84b00',upcoming:'background:#f2f2f7;color:#8e8e93'};
+  var h='';
+  if(f.lat&&f.lng)h+='<a href="https://www.google.com/maps?q='+f.lat+','+f.lng+'&z=17&t=k" target="_blank" style="text-decoration:none;display:block;margin-bottom:12px"><button class="bbtn">📍 Open field in Google Maps</button></a>';
+  h+='<div class="card"><div class="chd"><div class="chd-t">Field overview</div></div>';
+  h+=rr('Variety','<span style="color:var(--g);font-weight:600">'+f.variety+'</span>');
+  h+=rr('Days in field today',das+' DAS');
+  h+=rr('Soil type',f.soil);
+  h+=rr('Area',f.acres+' acres');
+  h+=rr('Season progress',prog+'%');
+  h+=rr('Total urea recommended',totalN+' kg/acre',true);
+  h+='</div>';
+  h+='<div class="slbl">Fertilizer dose summary</div>';
+  h+='<div class="card">';
+  h+=dr('🧪','#e8f5e9','Urea — 1st split',(f.s1date?'Applied '+fd(f.s1date):'Due ~7 DAS'),u1+' kg');
+  h+=dr('🧪','#e3f2fd','Urea — 2nd split','At 21 DAS · '+fd(ad(new Date(f.date),21)),'50 kg');
+  h+=dr('🧪','#fff8e1','Urea — 3rd split','At '+(is126?35:42)+' DAS · '+fd(ad(new Date(f.date),is126?35:42)),(u3>0?u3+' kg':'Skip'));
+  h+=dr('☕','#e8f5e9','MOP (0:0:60)','At 2nd split — broadcast','13 kg');
+  h+=dr('⚙️','#fff3e0','Elemental Sulphur','At 2nd split — broadcast','5 kg');
+  h+=dr('🔬','#f3e5f5','Borax','At 2nd split — broadcast','1 kg');
+  h+=dr('💧','#e3f2fd','Yaara Zinc Liquid','1st split — soil drench','400 ml');
+  h+=dr(f.soil==='Sandy'?'⚠️':'🌿',f.soil==='Sandy'?'#fce4ec':'#e8f5e9',f.soil==='Sandy'?'FeSO₄ (Sandy soil)':'KNO3 foliar',f.soil==='Sandy'?'1st split — broadcast':'Booting/flowering stage',f.soil==='Sandy'?'5 kg':'3 kg',true);
+  h+='</div>';
+  h+='<div class="slbl">Full season timeline</div>';
+  h+='<div style="padding:0 0 6px">';
+  sch.forEach(function(e,i){
+    h+='<div style="display:flex;gap:10px"><div style="display:flex;flex-direction:column;align-items:center;width:18px"><div class="tl-dot" style="background:'+dotC[e.status]+'"></div>'+(i<sch.length-1?'<div class="tl-line"></div>':'')+'</div>';
+    h+='<div style="flex:1;padding-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px"><div style="font-size:15px;font-weight:600">'+e.title+'</div><span class="tl-bdg" style="'+bdgC[e.status]+'">'+e.badge+'</span></div>';
+    h+='<div style="font-size:12px;color:var(--muted);margin-top:2px">'+e.dateStr+' · '+e.dl+'</div>';
+    h+='<div style="font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5">'+e.inputs.replace(/\n/g,'<br>')+'</div></div></div>';
+  });
+  h+='</div>';
+  h+='<button onclick="shareField(\''+esc(f.name)+'\',\''+f.variety+'\',\''+f.date+'\','+das+')" class="obtn">📤 Share field plan</button>';
+  h+='<button onclick="delField('+f.id+')" class="dbtn">🗑️ Delete this field</button>';
+  document.getElementById('d-content').innerHTML=h;
+}
+
+function rr(l,v,last){return'<div class="row'+(last?' last':'')+'"><span class="rl">'+l+'</span><span class="rv">'+v+'</span></div>';}
+function dr(ic,bg,nm,sb,qty,last){return'<div class="dr'+(last?' last':'')+'" style="'+(last?'border:none':'')+'">'+'<div class="dr-ic" style="background:'+bg+'">'+ic+'</div><div style="flex:1"><div style="font-size:13px;font-weight:700">'+nm+'</div><div style="font-size:11px;color:var(--muted);margin-top:1px">'+sb+'</div></div><div style="font-size:13px;color:var(--g);font-weight:700;white-space:nowrap">'+qty+'</div></div>';}
+
+function shareField(name,variety,date,das){
+  var txt='My field "'+name+'" ('+variety+') transplanted '+date+' — '+das+' DAS today. What should I do right now and what is coming up next?';
+  if(navigator.share){navigator.share({title:'Paddy field — '+name,text:txt}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast('Copied! Paste in Claude.ai');});}
+}
+
+function delField(id){
+  if(!confirm('Delete this field?'))return;
+  F=F.filter(function(f){return f.id!==id;});save();toast('Field deleted');goBack();
+}
+
+function clearAll(){
+  if(!F.length){toast('No fields to clear');return;}
+  if(!confirm('Delete all '+F.length+' fields?'))return;
+  F=[];save();toast('All fields cleared');renderHome();
+}
+
+// ── ALERTS ──
+function renderAlerts(){
+  var all=F.flatMap(function(f){return getAlerts(f);});
+  var el=document.getElementById('a-list');
+  if(!all.length){el.innerHTML=alertCard('success','All clear!','No urgent actions right now. All fields on schedule.');return;}
+  el.innerHTML=all.map(function(a){return alertCard(a.type,a.msg,a.sub);}).join('');
+}
+
+// ── MAP ──
+function renderMap(){
+  var wL=F.filter(function(f){return f.lat&&f.lng;}),nL=F.filter(function(f){return !f.lat||!f.lng;});
+  var h='';
+  if(!F.length){document.getElementById('m-content').innerHTML='<div class="empty"><div class="empty-ic">🗺️</div><div class="empty-tt">No fields</div><div class="empty-sb">Add fields with GPS location to see them on the map.</div></div>';return;}
+  if(wL.length>1)h+='<a href="https://www.google.com/maps/dir/'+wL.map(function(f){return f.lat+','+f.lng;}).join('/')+'" target="_blank" style="text-decoration:none;display:block;margin-bottom:14px"><button class="bbtn">🗺️ Route through all fields</button></a>';
+  if(wL.length){
+    h+='<div class="slbl">Fields with GPS ('+wL.length+')</div>';
+    wL.forEach(function(f){
+      var sch=getSch(f),next=sch.find(function(e){return e.status!=='done';});
+      h+='<div style="background:#fff;border-radius:12px;margin-bottom:10px;overflow:hidden"><div style="display:flex;align-items:center;gap:12px;padding:14px 16px">';
+      h+='<div style="width:40px;height:40px;border-radius:10px;background:var(--gll);display:flex;align-items:center;justify-content:center;font-size:22px">🌾</div>';
+      h+='<div style="flex:1"><div style="font-size:16px;font-weight:700">'+f.name+'</div><div style="font-size:12px;color:var(--muted)">'+f.lat.toFixed(4)+', '+f.lng.toFixed(4)+'</div>'+(next?'<div style="font-size:12px;color:var(--g);margin-top:2px">Next: '+next.title+' · '+next.dl+'</div>':'')+'</div>';
+      h+='<a href="https://www.google.com/maps?q='+f.lat+','+f.lng+'&z=17&t=k" target="_blank"><button style="padding:9px 14px;border-radius:9px;border:none;background:var(--g);color:#fff;font-size:13px;font-weight:600;cursor:pointer">📍 Map</button></a></div></div>';
+    });
+  }
+  if(nL.length){
+    h+='<div class="slbl" style="margin-top:10px">No GPS saved ('+nL.length+')</div>';
+    nL.forEach(function(f){h+='<div style="background:#fff;border-radius:12px;margin-bottom:10px;overflow:hidden"><div style="display:flex;align-items:center;gap:12px;padding:14px 16px"><div style="width:40px;height:40px;border-radius:10px;background:#f2f2f7;display:flex;align-items:center;justify-content:center;font-size:22px">🗺️</div><div style="flex:1"><div style="font-size:15px;font-weight:600">'+f.name+'</div><div style="font-size:12px;color:var(--muted)">'+f.variety+' · '+f.acres+' acres</div></div><button onclick="goTab(\'add\')" style="padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:#fff;color:var(--g);font-size:12px;font-weight:600;cursor:pointer">Add GPS</button></div></div>';});
+  }
+  document.getElementById('m-content').innerHTML=h;
+}
+
+// ── LEAF SCAN ──
+function prevLeaf(input){
+  var file=input.files[0];if(!file)return;
+  leafMime=file.type||'image/jpeg';
+  var reader=new FileReader();
+  reader.onload=function(e){
+    leafB64=e.target.result.split(',')[1];
+    document.getElementById('limg').src=e.target.result;
+    document.getElementById('limg').style.display='block';
+    document.getElementById('lph').style.display='none';
+    document.getElementById('scan-res').innerHTML='';
+    document.getElementById('serr').style.display='none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function doScan(){
+  var serr=document.getElementById('serr');serr.style.display='none';
+  if(!leafB64){serr.textContent='Take or upload a leaf photo first.';serr.style.display='block';return;}
+  var variety=document.getElementById('sv').value;
+  var das=document.getElementById('sdas').value||'unknown';
+  var sym=document.getElementById('ssym').value;
+  var btn=document.getElementById('scan-btn');
+  btn.disabled=true;btn.textContent='Analyzing...';
+  document.getElementById('scan-load').style.display='block';
+  document.getElementById('scan-res').innerHTML='';
+  var bar=document.getElementById('sbar');bar.style.width='0%';
+  var prog=0;progTmr=setInterval(function(){prog=Math.min(prog+Math.random()*7,88);bar.style.width=Math.round(prog)+'%';},350);
+  var prompt='You are an expert agronomist for Punjab India paddy/rice. Analyze this leaf photo.\nCrop: '+variety+', '+das+' DAS, symptom: '+sym+', Punjab India Kharif.\nReturn ONLY valid JSON no markdown:\n{"diagnosis":"name","confidence":"High/Medium/Low","type":"disease/deficiency/pest/normal","severity":"Mild/Moderate/Severe","description":"2-3 sentences","cause":"cause","immediate_action":"what to do today","treatment":"exact product and dose for Punjab","prevention":"prevention","recovery_days":"days to improve","yield_impact":"impact if untreated"}';
+  fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:leafMime,data:leafB64}},{type:'text',text:prompt}]}]})
+  }).then(function(r){return r.json();}).then(function(data){
+    clearInterval(progTmr);bar.style.width='100%';
+    setTimeout(function(){document.getElementById('scan-load').style.display='none';},300);
+    btn.disabled=false;btn.textContent='🔬 Analyze leaf with AI';
+    var text='';if(data.content)data.content.forEach(function(b){if(b.type==='text')text+=b.text;});
+    try{
+      var res=JSON.parse(text.replace(/```json|```/g,'').trim());
+      renderScanResult(res);
+      scanHist.unshift({time:new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),diagnosis:res.diagnosis,type:res.type,severity:res.severity,variety:variety,das:das});
+      if(scanHist.length>5)scanHist.pop();
+      renderScanHist();
+    }catch(e){document.getElementById('scan-res').innerHTML='<div class="card" style="padding:16px"><div style="font-size:14px;line-height:1.6">'+text.replace(/\n/g,'<br>')+'</div></div>';}
+  }).catch(function(){
+    clearInterval(progTmr);document.getElementById('scan-load').style.display='none';
+    btn.disabled=false;btn.textContent='🔬 Analyze leaf with AI';
+    serr.textContent='Analysis failed. Check internet and try again.';serr.style.display='block';
+  });
+}
+
+function typeStyle(type){
+  return{disease:{bg:'#fff0f0',br:'#ffb3b3',ic:'🔬',ib:'#ff3b30',lbl:'Disease detected'},deficiency:{bg:'#fff9f0',br:'#ffd6a5',ic:'🧪',ib:'#ff9500',lbl:'Nutrient deficiency'},pest:{bg:'#fce4ec',br:'#f48fb1',ic:'🐛',ib:'#e91e63',lbl:'Pest damage'},normal:{bg:'var(--gll)',br:'#a5d6b0',ic:'✓',ib:'var(--g)',lbl:'Looks healthy'}}[type]||{bg:'#f2f2f7',br:'#e5e5ea',ic:'•',ib:'#8e8e93',lbl:'Unknown'};
+}
+
+function renderScanResult(res){
+  var c=typeStyle(res.type);
+  var sc={Mild:'#ff9500',Moderate:'#ff6b00',Severe:'#ff3b30'}[res.severity]||'#8e8e93';
+  var h='<div style="background:'+c.bg+';border:1px solid '+c.br+';border-radius:14px;overflow:hidden;margin-bottom:12px">';
+  h+='<div style="padding:16px;display:flex;gap:12px;align-items:flex-start">';
+  h+='<div style="width:44px;height:44px;border-radius:11px;background:'+c.ib+';display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">'+c.ic+'</div>';
+  h+='<div style="flex:1"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:'+c.ib+';margin-bottom:3px">'+c.lbl+'</div>';
+  h+='<div style="font-size:18px;font-weight:700;letter-spacing:-.3px">'+res.diagnosis+'</div>';
+  h+='<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">';
+  h+='<span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:'+c.ib+';color:#fff">'+res.confidence+' confidence</span>';
+  h+='<span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:'+sc+';color:#fff">'+res.severity+'</span>';
+  h+='</div></div></div>';
+  h+='<div style="background:rgba(255,255,255,.7);margin:0 14px 14px;border-radius:10px;padding:12px;font-size:13px;color:#3a3a3c;line-height:1.5">'+res.description+'</div></div>';
+  h+='<div class="card">';
+  h+=sir('🏭','#e3f2fd','Cause',res.cause);
+  h+=sir('⚡','#fff3e0','Do today',res.immediate_action);
+  h+=sir('💊','#fce4ec','Treatment',res.treatment);
+  h+=sir('🛡️','#e8f5e9','Prevention',res.prevention);
+  h+=sir('⏳','#f3e5f5','Recovery time',res.recovery_days,true);
+  h+='</div>';
+  if(res.yield_impact)h+=alertCard('warn','Yield impact if untreated',res.yield_impact);
+  document.getElementById('scan-res').innerHTML=h;
+}
+
+function sir(ic,bg,lbl,val,last){return'<div style="display:flex;gap:10px;align-items:flex-start;padding:11px 14px;'+(last?'':'border-bottom:.5px solid #f0f0f5;')+'">'+'<div style="width:32px;height:32px;border-radius:8px;background:'+bg+';display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px">'+ic+'</div>'+'<div style="flex:1"><div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">'+lbl+'</div><div style="font-size:13px;color:#000;margin-top:2px;line-height:1.4">'+val+'</div></div></div>';}
+
+function renderScanHist(){
+  if(!scanHist.length)return;
+  var h='<div class="slbl">Recent scans</div><div class="card">';
+  scanHist.forEach(function(s,i){
+    var c=typeStyle(s.type);
+    h+='<div style="display:flex;align-items:center;gap:10px;padding:11px 16px;'+(i<scanHist.length-1?'border-bottom:.5px solid #f0f0f5':'')+'">';
+    h+='<div style="width:32px;height:32px;border-radius:8px;background:'+c.ib+';display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff">'+c.ic+'</div>';
+    h+='<div style="flex:1"><div style="font-size:14px;font-weight:600">'+s.diagnosis+'</div><div style="font-size:11px;color:var(--muted)">'+s.variety+' · '+s.das+' DAS · '+s.time+'</div></div>';
+    h+='<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:'+c.bg+';color:'+c.ib+'">'+s.severity+'</span></div>';
+  });
+  h+='</div>';
+  document.getElementById('scan-hist').innerHTML=h;
+}
+
+// ── PWA INSTALL ──
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;window.deferredPrompt=e;renderHome();});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;window.deferredPrompt=null;toast('Paddy Pro installed! ✓');renderHome();});}}
+
+// ── SERVICE WORKER ──
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}
+
+// ── INIT ──
+load();renderHome();
+</script>
+</body>
+</html>
